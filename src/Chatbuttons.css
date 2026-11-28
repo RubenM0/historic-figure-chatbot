@@ -37,6 +37,157 @@
   outline-offset: 3px;
 }
 
+.chat-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.chat-saved-warning,
+.chat-action-notice {
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid #8b5a2b;
+  border-radius: 6px;
+  background: #f4e4bc;
+  color: #2c1e16;
+  text-align: center;
+}
+
+.chat-saved-warning,
+.chat-action-notice {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.chat-file-input {
+  display: none;
+}
+
+.chat-menu {
+  position: relative;
+}
+
+.chat-menu .chat-action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.chat-menu-count {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.chat-saved-panel {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: calc(100% + 0.75rem);
+  width: min(18rem, calc(100vw - 14rem));
+  max-height: min(24rem, 60vh);
+  overflow: auto;
+  padding: 14px;
+  border: 2px solid #8b5a2b;
+  border-radius: 6px;
+  background: #f9efd6;
+  color: #2c1e16;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.chat-saved-heading,
+.chat-saved-note,
+.chat-saved-empty {
+  margin: 0;
+  text-align: center;
+}
+
+.chat-saved-heading {
+  margin-bottom: 0.6rem;
+}
+
+.chat-saved-note,
+.chat-saved-empty {
+  color: #5c4033;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.chat-saved-note {
+  margin: 0.45rem 0 0.7rem;
+}
+
+.chat-saved-empty {
+  font-style: italic;
+}
+
+.chat-saved-reset,
+.chat-saved-return,
+.chat-saved-delete {
+  border: 2px solid #8b5a2b;
+  border-radius: 6px;
+  background: #f4e4bc;
+  color: #2c1e16;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chat-saved-reset {
+  display: block;
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.chat-saved-reset:disabled,
+.chat-saved-return:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.chat-saved-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.25rem;
+}
+
+.chat-saved-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-saved-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.chat-saved-item-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-saved-item-label,
+.chat-saved-item-when {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-saved-item-when {
+  font-size: 0.75rem;
+  color: #5c4033;
+}
+
+.chat-saved-return,
+.chat-saved-delete {
+  padding: 0.3rem 0.5rem;
+}
+
 @media (max-width: 600px) {
   .chat-buttons {
     top: max(1rem, env(safe-area-inset-top));

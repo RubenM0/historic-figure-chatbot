@@ -1,5 +1,5 @@
 import { useState } from "react";
-import './Settings.css'; 
+import './Settings.css';
 
 export default function Settings() {
     const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +20,6 @@ export default function Settings() {
 
             {isOpen && (
                 <div className="settings-dropdown">
-                    {/* Placeholder */}
                     <p className="settings-placeholder">Settings...</p>
                 </div>
             )}
