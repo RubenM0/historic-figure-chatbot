@@ -1,3 +1,51 @@
 h1 {
-  font-family: system-ui, sans-serif;
+  font-family: Spectral, serif;
+  text-align: center;
+}
+
+.page {
+  box-sizing: border-box;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-stage {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 2rem));
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  margin: 1.5rem auto 0;
+}
+
+.chat-parchment {
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  left: -15%;
+  width: 140%;
+  height: 115%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.chat-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: 110%;
+  height: 94%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: transparent;
+}
+
+.bio-title {
+  text-align: center;
 }

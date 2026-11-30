@@ -25,3 +25,7 @@ dist-ssr
 
 .env
 .env.*
+
+# Local agent skills
+.claude/
+.agents/
