@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './Composer.css'
 
-export default function Composer({ onSend }) {
+export default function Composer({ onSend, disabled }) {
   const [text, setText] = useState('')
 
   return (
@@ -10,7 +10,7 @@ export default function Composer({ onSend }) {
       onSubmit={(event) => {
         event.preventDefault()
         const trimmed = text.trim()
-        if (!trimmed) return
+        if (!trimmed || disabled) return
         onSend(trimmed)
         setText('')
       }}
@@ -20,10 +20,10 @@ export default function Composer({ onSend }) {
         type="text"
         value={text}
         onChange={(event) => setText(event.target.value)}
-        placeholder="Type a message"
+        placeholder="Ask Ceasar a question"
         aria-label="Message"
       />
-      <button className="composer-button" type="submit" aria-label="Send message">
+      <button className="composer-button" type="submit" aria-label="Send message" disabled={disabled}>
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 19V5m-7 7 7-7 7 7" />
         </svg>

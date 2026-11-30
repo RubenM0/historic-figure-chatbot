@@ -20,6 +20,7 @@ export default function Chatbuttons({
   savedChats,
   notice,
   disabled,
+  canSave,
   onNew,
   onImport,
   onSave,
@@ -62,7 +63,7 @@ export default function Chatbuttons({
             <button
               className="chat-saved-reset"
               type="button"
-              disabled={savedChats.length === 0}
+              disabled={disabled || savedChats.length === 0}
               onClick={onResetSaved}
             >
               Clear saved chats
@@ -93,6 +94,7 @@ export default function Chatbuttons({
                         <button
                           className="chat-saved-delete"
                           type="button"
+                          disabled={disabled}
                           aria-label={`Delete ${label}`}
                           onClick={() => onDeleteSaved(index)}
                         >
@@ -118,7 +120,7 @@ export default function Chatbuttons({
       <button className="chat-action-button" type="button" disabled={disabled} onClick={openImport}>
         Import chat
       </button>
-      <button className="chat-action-button" type="button" disabled={disabled} onClick={onSave}>
+      <button className="chat-action-button" type="button" disabled={disabled || !canSave} onClick={onSave}>
         Save chat
       </button>
       <input
