@@ -20,10 +20,3 @@ npm.cmd install
 cd historic-figure-chatbot/myserver
 node index.js
 ```
-### Write tasks to work on and put your name next to it if you're working on it e.g. Add dark and light mode - Karim
-
-# TODO:
-* Getting text to display in the chat box when user sends a message
-* Show image of historic figure next to chat box
-* Fix chatbot display to actually have a dedicated section for it
-* Add theming such as Light and Dark mode
