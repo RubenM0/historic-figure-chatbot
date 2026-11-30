@@ -1,0 +1,90 @@
+{
+  "fallback": "I do not take your meaning.",
+  "replies": [
+    {
+      "id": "greeting",
+      "text": "Salve, I'm Julius Caesar",
+      "keywords": {
+        "hello": 2,
+        "hi": 2,
+        "greetings": 2,
+        "hey": 2,
+        "salve": 2,
+        "name": 3
+      }
+    },
+    {
+      "id": "age",
+      "text": "I have seen fifty-six years.",
+      "keywords": {
+        "old": 3,
+        "age": 3
+      }
+    },
+    {
+      "id": "veni-vidi-vici",
+      "text": "Ah ita, Veni, vidi, vici. I came, I saw, I conquered. I wrote these words after the battle of Zela in 47BC",
+      "keywords": {
+        "veni": 5,
+        "vidi": 5,
+        "vici": 5,
+        "mean": 2,
+        "meaning": 2,
+        "phrase": 2,
+        "translate": 2,
+        "translation": 2,
+        "zela": 5
+      }
+    },
+    {
+      "id": "emperor",
+      "text": "Non, Rome hated that title. I held the title of Dictator Perpetuo.",
+      "keywords": {
+        "emperor": 5,
+        "emporer": 5,
+        "title": 2,
+        "dictator": 2
+      }
+    },
+    {
+      "id": "britain-invasion",
+      "text": "I invaded Britain twice. First in 55BC then in 54BC. We fought against the Celts and forced them to pay tributes to Rome",
+      "keywords": {
+        "britain": 5,
+        "britian": 5,
+        "invade": 3,
+        "invaded": 3,
+        "invasion": 3
+      }
+    },
+    {
+      "id": "goodbye",
+      "text": "Vale, Until we speak again.",
+      "keywords": {
+        "goodbye": 5,
+        "bye": 5,
+        "cya": 4,
+        "later": 4
+      }
+    },
+    {
+      "id": "wreath",
+      "text": "Ita, my wreath, it is a symbol of great military triumph in Rome.",
+      "keywords": {
+        "crown": 5,
+        "wreath": 5,
+        "hat": 4
+      }
+    },
+    {
+      "id": "birth",
+      "text": "My birth was on the 12th of Quintilis, a month now called July, in the year 100BC",
+      "keywords": {
+        "birth": 5,
+        "birthday": 5,
+        "born": 5
+      }
+    }
+  ]
+}
+
