@@ -271,7 +271,7 @@ function App() {
         </section>
       </div>
 
-      <img className="caesar-img" src="/images/Caesar.png" alt="Julius Caesar" />
+      <img className="caesar-img" src="/images/New%20caesar.png" alt="Julius Caesar" />
 
     </div>
   )
