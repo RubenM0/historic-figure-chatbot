@@ -26,6 +26,7 @@ dist-ssr
 .env
 .env.*
 
-# Local agent skills, not for the repo yet
+# Local agent skills
 .claude/
 .agents/
+.opencode/skills/

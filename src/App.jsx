@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import ChatWindow from './ChatWindow.jsx'
 import Composer from './Composer.jsx'
 import Settings from './Settings.jsx'
 import Chatbuttons from './Chatbuttons.jsx'
+import CaesarPortrait from './CaesarPortrait.jsx'
 
 const CHAT_LIMIT = 20
 const CHAT_KEY = "historic-chats"
@@ -84,25 +85,72 @@ function downloadChat(chat) {
   const blob = new Blob([JSON.stringify(chat, null, 2)], { type: "application/json" })
   const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
+
   link.href = url
   link.download = "caesar-chat.json"
   link.click()
+
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+// Set Ceasar image according to mood
+function portraitMood(messages, thinking, holdingReaction) {
+  if (thinking) return "thinking"
+  if (!holdingReaction) return "idle"
+  for (let index = messages.length - 1; index >= 0; index--) {
+    const message = messages[index]
+    if (message.role !== "figure") continue
+    if (message.text === "I do not take your meaning.") return "angry"
+    return "happy"
+  }
+  return "idle"
+}
+
+// Main stuff
 function App() {
+  // Message states
   const [messages, setMessages] = useState([])
   const [thinking, setThinking] = useState(false)
   const [savedChats, setSavedChats] = useState(() => loadStoredChats())
   const [notice, setNotice] = useState("")
+  const [holdingReaction, setHoldingReaction] = useState(false)
+
   const nextId = useRef(0)
   const thinkingRef = useRef(false)
   const openSavedAt = useRef("")
-  const thinkingTime = 1000
+
+  // Timers
+  const idleTimer = useRef(null)
+  const thinkingTime = 1500
+  const countdownToIdle = 2000
+
+  function clearIdleTimer() {
+    clearTimeout(idleTimer.current)
+    idleTimer.current = null
+  }
+
+  function releaseReaction() {
+    clearIdleTimer()
+    setHoldingReaction(false)
+  }
+
+  function armIdleTimer() {
+    clearIdleTimer()
+    setHoldingReaction(true)
+    idleTimer.current = setTimeout(() => {
+      idleTimer.current = null
+      setHoldingReaction(false)
+    }, countdownToIdle)
+  }
+
+  useEffect(() => {
+    return () => clearTimeout(idleTimer.current)
+  }, [])
 
   async function handleSend(text) {
     if (thinkingRef.current) return
     thinkingRef.current = true
+    releaseReaction()
     setThinking(true)
 
     const id = nextId.current++
@@ -130,8 +178,9 @@ function App() {
       const withReply = [...withUser, { id: replyId, role: "figure", text: data.reply }]
       setMessages(withReply)
       persistOpenChat(withReply)
+      armIdleTimer()
     } catch {
-      // Dots clear below. Do not invent a reply.
+      // Dots clear below and don't invent a reply
     } finally {
       thinkingRef.current = false
       setThinking(false)
@@ -159,6 +208,7 @@ function App() {
     if (thinkingRef.current) return
     openSavedAt.current = ""
     nextId.current = 0
+    releaseReaction()
     setMessages([])
     setNotice("")
   }
@@ -193,6 +243,7 @@ function App() {
       }))
       nextId.current = next.length
       openSavedAt.current = ""
+      releaseReaction()
       setMessages(next)
       setNotice("")
     }
@@ -215,12 +266,14 @@ function App() {
     }))
     nextId.current = next.length
     thinkingRef.current = false
+    releaseReaction()
     setThinking(false)
     setMessages(next)
     setNotice("")
   }
 
   function handleDeleteSaved(index) {
+    if (thinkingRef.current) return
     const removed = savedChats[index]
     const next = savedChats.filter((_, chatIndex) => chatIndex !== index)
     if (!writeStoredChats(next)) return
@@ -231,11 +284,13 @@ function App() {
   }
 
   function handleResetSaved() {
+    if (thinkingRef.current) return
     if (!writeStoredChats([])) return
     openSavedAt.current = ""
     setSavedChats([])
   }
 
+  const mood = portraitMood(messages, thinking, holdingReaction)
 
   return (
     <div className="page">
@@ -246,6 +301,7 @@ function App() {
         savedChats={savedChats}
         notice={notice}
         disabled={thinking}
+        canSave={messages.length > 0}
         onNew={handleNew}
         onImport={handleImport}
         onSave={handleSave}
@@ -267,11 +323,10 @@ function App() {
         />
         <section className="chat-panel" aria-label="Chat">
           <ChatWindow messages={messages} thinking={thinking} />
-          <Composer onSend={handleSend} />
+          <Composer onSend={handleSend} disabled={thinking} />
         </section>
+        <CaesarPortrait mood={mood} />
       </div>
-
-      <img className="caesar-img" src="/images/New%20caesar.png" alt="Julius Caesar" />
 
     </div>
   )

@@ -141,7 +141,8 @@
 }
 
 .chat-saved-reset:disabled,
-.chat-saved-return:disabled {
+.chat-saved-return:disabled,
+.chat-saved-delete:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }

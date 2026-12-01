@@ -1,4 +1,4 @@
-// initialise what is needed
+// Initialise what is needed
 const express = require("express");
 const app = express();
 const port = 3000;
@@ -6,8 +6,14 @@ const responses = require("./responses.json");
 
 const Fuse = require("fuse.js");
 // 0 - 1 range from "exact word" to "almost anything is acceptable"
-const FUZZY_THRESHOLD = 0.5
+const FUZZY_THRESHOLD = 0.3
 const minWordAcceptance = 4
+// Shorter words such as "when" or "what" must match exactly
+const FUZZY_MIN_WORD = 5
+// Fuse finds the word inside the keyword
+const FUZZY_MAX_LENGTH_GAP = 2
+// Misspellings account for less of the words actual value
+const FUZZY_FACTOR = 0.5
 
 app.use(express.json())
 
@@ -24,26 +30,27 @@ function keywordWeight(keywords, word) {
     return 0
 }
 
-// a close misspelling of a keyword that is at least 4 characters
+// Close misspelling of a keyword that is at least 4 characters
 function fuzzyWeight(word, keywords) {
-    let best = null
+    if (word.length < FUZZY_MIN_WORD) return 0
+    let best = 0
     let bestScore = Infinity
     for (const keyword of Object.keys(keywords || {})) {
         const weight = keywordWeight(keywords, keyword)
-        if (!weight || word.length < minWordAcceptance || keyword.length < minWordAcceptance) continue
+        if (!weight || keyword.length < minWordAcceptance) continue
+        if (Math.abs(word.length - keyword.length) > FUZZY_MAX_LENGTH_GAP) continue
         const result = Fuse.match(word, keyword, {
             ignoreLocation: true,
             threshold: FUZZY_THRESHOLD,
         })
         if (!result.isMatch) continue
-        if (result.score < bestScore) {
+        // On a tie keep the heavier keyword
+        if (result.score < bestScore || (result.score === bestScore && weight > best)) {
             best = weight
             bestScore = result.score
-        } else if (result.score === bestScore) {
-            best = null
         }
     }
-    return best || 0
+    return best * FUZZY_FACTOR
 }
 
 function weightFor(word, keywords) {
@@ -52,7 +59,7 @@ function weightFor(word, keywords) {
     return fuzzyWeight(word, keywords)
 }
 
-// add the weights of keywords that appear as whole words, including a close misspelling
+// Add the weights of keywords that appear as whole words (including a close misspelling)
 function scoreReply(words, reply) {
     let score = 0
     for (const word of words) {
@@ -80,15 +87,24 @@ function replyToChat(message) {
     return best.text
 }
 
-// request and Response
+// Request and Response
 app.post("/api/chat", (req, res) => {
     const message = req.body && req.body.message
     //If no message, http error 400 Bad Request
-    if (typeof message !== "string" || message.length === 0) {
+    if (typeof message !== "string" || message.trim().length === 0) {
         res.status(400).json({ error: "Message required"})
         return
     }
     res.json({ reply: replyToChat(message)})
+})
+
+// Unreadable JSON has no message so it gets the same 400 as a missing message
+app.use((err, req, res, next) => {
+    if (err.type === "entity.parse.failed") {
+        res.status(400).json({ error: "Message required"})
+        return
+    }
+    next(err)
 })
 
 app.listen(port, () => {

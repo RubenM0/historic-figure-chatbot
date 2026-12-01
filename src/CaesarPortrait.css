@@ -1,0 +1,21 @@
+.caesar-img {
+  position: absolute;
+  left: -43%;
+  bottom: 5%;
+  z-index: 1;
+  width: min(16rem, 45%);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+@media (max-width: 1050px) {
+  .caesar-img {
+    left: -8%;
+    bottom: 0;
+    width: min(7.5rem, 36%);
+  }
+}
