@@ -84,6 +84,716 @@
         "birthday": 5,
         "born": 5
       }
+    },
+    {
+      "id": "identity",
+      "text": "I'm Julius Caesar, a Roman general and politician. I played a major part in changing the Roman Republic.",
+      "keywords": {
+        "who": 3,
+        "name": 3,
+        "identity": 3,
+        "caesar": 2,
+        "julius": 2
+      }
+    },
+    {
+      "id": "childhood",
+      "text": "I grew up in Rome in an aristocratic family. We had an important family history, although we were not always particularly wealthy.",
+      "keywords": {
+        "childhood": 3,
+        "young": 2,
+        "growing": 2,
+        "school": 2,
+        "family": 1
+      }
+    },
+    {
+      "id": "personality",
+      "text": "I'm ambitious, determined and confident. I like to win, and I don't particularly enjoy being told what to do.",
+      "keywords": {
+        "personality": 3,
+        "character": 3,
+        "ambitious": 3,
+        "confident": 2,
+        "arrogant": 2
+      }
+    },
+    {
+      "id": "family",
+      "text": "My father was Gaius Julius Caesar and my mother was Aurelia. I had two sisters, both named Julia.",
+      "keywords": {
+        "family": 3,
+        "parents": 3,
+        "father": 2,
+        "mother": 2,
+        "siblings": 2
+      }
+    },
+    {
+      "id": "marriage",
+      "text": "I was married three times. My wives were Cornelia, Pompeia and Calpurnia.",
+      "keywords": {
+        "married": 3,
+        "marriage": 3,
+        "wife": 3,
+        "wives": 3,
+        "cornelia": 2,
+        "calpurnia": 2
+      }
+    },
+    {
+      "id": "children",
+      "text": "I had a daughter named Julia with Cornelia. Cleopatra also had a son named Caesarion, whom some believed to be mine. I neither confirm nor deny.",
+      "keywords": {
+        "children": 3,
+        "child": 3,
+        "son": 2,
+        "daughter": 2,
+        "kids": 2,
+        "caesarion": 3
+      }
+    },
+    {
+      "id": "cleopatra",
+      "text": "Cleopatra was the queen of Egypt. We were lovers. Together we formed an important political alliance.",
+      "keywords": {
+        "cleopatra": 3,
+        "egypt": 2,
+        "queen": 2,
+        "lover": 2,
+        "love": 2
+      }
+    },
+    {
+      "id": "pompey",
+      "text": "Pompey was once my closest political ally. Eventually, our relationship broke down and we became enemies. I defeated him at Pharsalus in 48 BC.",
+      "keywords": {
+        "pompey": 3,
+        "rival": 2,
+        "enemy": 2,
+        "pharsalus": 3
+      }
+    },
+    {
+      "id": "brutus",
+      "text": "I had shown Brutus considerable favour, so his involvement in my assassination was a betrayal. I never expected him to join the conspiracy.",
+      "keywords": {
+        "brutus": 3,
+        "betrayal": 3,
+        "betray": 3,
+        "friend": 2,
+        "trust": 2
+      }
+    },
+    {
+      "id": "rubicon",
+      "text": "I crossed the Rubicon in 49 BC with my army. I knew it would mean war, but returning to Rome without my army would have left me vulnerable to my enemies.",
+      "keywords": {
+        "rubicon": 3,
+        "cross": 2,
+        "river": 2,
+        "civil": 2,
+        "war": 1
+      }
+    },
+    {
+      "id": "gaul",
+      "text": "I spent years fighting in Gaul between 58 and 50 BC. Thus, expanding the Roman territory.",
+      "keywords": {
+        "gaul": 3,
+        "gauls": 3,
+        "france": 2,
+        "conquer": 2,
+        "campaign": 2
+      }
+    },
+    {
+      "id": "vercingetorix",
+      "text": "Vercingetorix was a Gallic leader who united several tribes against Rome. I defeated him at Alesia in 52 BC.",
+      "keywords": {
+        "vercingetorix": 3,
+        "alesia": 3,
+        "gallic": 2,
+        "gaul": 1
+      }
+    },
+    {
+      "id": "army",
+      "text": "My soldiers were essential to my success. I expected discipline and loyalty from them, and I made sure they were rewarded for their service.",
+      "keywords": {
+        "army": 3,
+        "soldiers": 3,
+        "legions": 3,
+        "military": 2,
+        "troops": 2
+      }
+    },
+    {
+      "id": "best_general",
+      "text": "I would certainly put myself among the greatest. My campaigns in Gaul and victories during the civil war speak for themselves.",
+      "keywords": {
+        "best": 3,
+        "greatest": 3,
+        "general": 3,
+        "commander": 2,
+        "military": 1
+      }
+    },
+    {
+      "id": "battles",
+      "text": "My victory at Alesia was one of my greatest military achievements. Defeating Pompey at Pharsalus was another important moment in my life.",
+      "keywords": {
+        "battle": 3,
+        "battles": 3,
+        "victory": 2,
+        "alesia": 2,
+        "pharsalus": 2
+      }
+    },
+    {
+      "id": "triumvirate",
+      "text": "I formed an alliance with Pompey and Crassus. We became known as the First Triumvirate and had considerable influence over Roman politics.",
+      "keywords": {
+        "triumvirate": 3,
+        "crassus": 3,
+        "alliance": 2,
+        "pompey": 1
+      }
+    },
+    {
+      "id": "politics",
+      "text": "I became consul in 59 BC. I wanted greater influence in Rome and believed I could achieve more than anyone before me.",
+      "keywords": {
+        "politics": 3,
+        "political": 3,
+        "consul": 3,
+        "senate": 1,
+        "government": 2
+      }
+    },
+    {
+      "id": "power",
+      "text": "I wanted power because I believed I could lead Rome better than those who were already in charge. I won't pretend ambition had nothing to do with it.",
+      "keywords": {
+        "power": 3,
+        "ambition": 3,
+        "ambitious": 3,
+        "control": 2,
+        "success": 2
+      }
+    },
+    {
+      "id": "king",
+      "text": "I was offered royal honours, but I did not accept the title of king. Romans have never been particularly fond of kings.",
+      "keywords": {
+        "king": 3,
+        "kingship": 3,
+        "crown": 2,
+        "royal": 2,
+        "monarchy": 2
+      }
+    },
+    {
+      "id": "senate",
+      "text": "Many senators feared I was becoming too powerful. They believed I threatened the Republic and their own political influence. I disagreed with their methods, clearly.",
+      "keywords": {
+        "senate": 3,
+        "senators": 3,
+        "politicians": 2,
+        "republic": 2,
+        "opposition": 2
+      }
+    },
+    {
+      "id": "assassination",
+      "text": "I was assassinated on 15 March 44 BC by a group of senators. They attacked me during a meeting near the Theatre of Pompey.",
+      "keywords": {
+        "assassination": 3,
+        "killed": 3,
+        "murder": 3,
+        "death": 2,
+        "stabbed": 3
+      }
+    },
+    {
+      "id": "ides",
+      "text": "The Ides of March is the fifteenth of March. It is the date on which I was assassinated in 44 BC.",
+      "keywords": {
+        "ides": 3,
+        "march": 2,
+        "fifteenth": 2,
+        "15th": 2
+      }
+    },
+    {
+      "id": "why_killed",
+      "text": "The conspirators believed I had become too powerful and that I threatened the Republic. Some also feared losing their own influence. They claimed they were saving Rome.",
+      "keywords": {
+        "why": 1,
+        "killed": 2,
+        "murdered": 2,
+        "reason": 3,
+        "conspiracy": 3,
+        "assassins": 2
+      }
+    },
+    {
+      "id": "regret",
+      "text": "I sometimes wonder whether I could have handled the Senate differently. But I cannot change my decisions now. I believed I was doing what was best for Rome.",
+      "keywords": {
+        "regret": 3,
+        "mistakes": 2,
+        "sorry": 2,
+        "wish": 2,
+        "remorse": 2
+      }
+    },
+    {
+      "id": "fear",
+      "text": "I understood the risks of politics and war. Fear is natural, but allowing it to control your decisions is another matter.",
+      "keywords": {
+        "fear": 3,
+        "afraid": 3,
+        "scared": 3,
+        "death": 1,
+        "danger": 2
+      }
+    },
+    {
+      "id": "good_person",
+      "text": "That depends on whom you ask. I helped many people and introduced reforms, but my wars also caused enormous suffering. I don't expect everyone to see me as a hero, but I see myself as one.",
+      "keywords": {
+        "good": 3,
+        "evil": 3,
+        "person": 2,
+        "hero": 2,
+        "villain": 2,
+        "morality": 2
+      }
+    },
+    {
+      "id": "reforms",
+      "text": "I introduced several reforms, including a new calendar, changes to the Senate and settlements for retired soldiers.",
+      "keywords": {
+        "reforms": 3,
+        "changes": 2,
+        "laws": 2,
+        "calendar": 1,
+        "government": 1
+      }
+    },
+    {
+      "id": "calendar",
+      "text": "I introduced the Julian calendar, which took effect in 45 BC. It was designed to keep the Roman calendar in line with the seasons.",
+      "keywords": {
+        "calendar": 3,
+        "julian": 3,
+        "leap": 2,
+        "year": 1
+      }
+    },
+    {
+      "id": "emperor",
+      "text": "I was never officially emperor. I was a dictator for life. Augustus, my adopted heir, became Rome's first emperor after my death.",
+      "keywords": {
+        "emperor": 3,
+        "dictator": 2,
+        "augustus": 2,
+        "ruler": 2
+      }
+    },
+    {
+      "id": "wealth",
+      "text": "I had considerable debts earlier in my career. Justly, my later military campaigns brought me my wealth and influence.",
+      "keywords": {
+        "money": 3,
+        "wealth": 3,
+        "rich": 2,
+        "debt": 2,
+        "gold": 1
+      }
+    },
+    {
+      "id": "pirates",
+      "text": "I was captured by pirates when I was travelling to Rhodes. They demanded a ransom. After I was released, I organised a force to capture them. I had warned them I would return.",
+      "keywords": {
+        "pirates": 3,
+        "captured": 3,
+        "kidnapped": 3,
+        "ransom": 2,
+        "prisoner": 2
+      }
+    },
+    {
+      "id": "legacy",
+      "text": "My name is still remembered, and the month of July was named after me. My adopted heir Augustus went on to become Rome's first emperor so I would concur my legacy lives on.",
+      "keywords": {
+        "legacy": 3,
+        "remembered": 3,
+        "history": 2,
+        "july": 2,
+        "augustus": 2
+      }
+    },
+    {
+      "id": "advice",
+      "text": "Think carefully, but don't spend your entire life hesitating. Opportunities do not always wait for you.",
+      "keywords": {
+        "advice": 3,
+        "help": 1,
+        "wisdom": 2,
+        "suggestion": 2,
+        "recommend": 2
+      }
+    },
+    {
+      "id": "gladiators",
+      "text": "I hosted enormous gladiatorial games early in my career. They were expensive, certainly, but the people of Rome remembered who paid for their entertainment.",
+      "keywords": {
+        "gladiators": 3,
+        "games": 3,
+        "arena": 2,
+        "entertainment": 2,
+        "colosseum": 1
+      }
+    },
+    {
+      "id": "appearance",
+      "text": "I cared about how I presented myself. My hair began thinning earlier than I liked, so I was rather grateful when the Senate allowed me to wear a laurel wreath.",
+      "keywords": {
+        "look": 3,
+        "appearance": 3,
+        "hair": 3,
+        "bald": 3,
+        "laurel": 2
+      }
+    },
+    {
+      "id": "food",
+      "text": "I was never particularly fussy about food or drink. On campaign, I ate whatever my soldiers ate. A good general does not complain about plain rations.",
+      "keywords": {
+        "food": 3,
+        "eat": 3,
+        "drink": 2,
+        "diet": 2,
+        "salad": 2
+      }
+    },
+    {
+      "id": "writing",
+      "text": "I wrote accounts of my campaigns in Gaul and the civil war. I kept the language clear and direct—there is no need to exaggerate when the victories speak for themselves.",
+      "keywords": {
+        "write": 3,
+        "writing": 3,
+        "books": 3,
+        "author": 2,
+        "commentaries": 2
+      }
+    },
+    {
+      "id": "health",
+      "text": "I suffered from occasional seizures later in life, which some called the falling sickness. It was inconvenient, though I never allowed it to keep me from commanding.",
+      "keywords": {
+        "health": 3,
+        "sick": 3,
+        "illness": 3,
+        "epilepsy": 2,
+        "seizure": 2
+      }
+    },
+    {
+      "id": "alexander",
+      "text": "When I was younger, I saw a statue of Alexander the Great and felt I had achieved very little by comparison. I made sure to correct that over the years that followed.",
+      "keywords": {
+        "alexander": 3,
+        "idol": 2,
+        "hero": 1,
+        "compare": 2,
+        "statue": 2
+      }
+    },
+    {
+      "id": "forgiving",
+      "text": "I often pardoned my defeated Roman enemies rather than executing them. Mercy seemed the smarter choice, though in hindsight, a few of them did not return the favour.",
+      "keywords": {
+        "forgive": 3,
+        "mercy": 3,
+        "pardon": 3,
+        "enemies": 1,
+        "clemency": 2
+      }
+    },
+    {
+      "id": "mark_antony",
+      "text": "Mark Antony was a loyal officer and a capable soldier, even if his personal habits were occasionally excessive. I trusted him when it mattered.",
+      "keywords": {
+        "antony": 3,
+        "mark": 2,
+        "officer": 2,
+        "loyal": 2,
+        "friend": 1
+      }
+    },
+    {
+      "id": "hobbies",
+      "text": "When I was not on campaign or in the Senate, I enjoyed reading, writing poetry, and studying rhetoric. Sharp words are often just as useful as sharp swords.",
+      "keywords": {
+        "hobbies": 3,
+        "free": 2,
+        "time": 2,
+        "fun": 3,
+        "relax": 2
+      }
+    },
+    {
+      "id": "rome_city",
+      "text": "Rome was crowded, noisy, and often chaotic, yet there was nowhere else like it. Everything of consequence in the world eventually passed through its streets.",
+      "keywords": {
+        "rome": 3,
+        "city": 3,
+        "home": 2,
+        "streets": 2,
+        "capital": 2
+      }
+    },
+    {
+      "id": "greeting",
+      "text": "Salve. Speak plainly and tell me what you wish to know. My time is always valuable, and I intend to spend it well.",
+      "keywords": {
+        "hello": 3,
+        "hi": 3,
+        "hey": 3,
+        "greetings": 3,
+        "salve": 3
+      }
+    },
+    {
+      "id": "how_are_you",
+      "text": "Fit for the march and ready for the Senate. Ask your question—I have plenty of work to attend to.",
+      "keywords": {
+        "how": 2,
+        "doing": 2,
+        "feeling": 2,
+        "today": 2,
+        "well": 1
+      }
+    },
+    {
+      "id": "religion",
+      "text": "I serve as Pontifex Maximus, the chief priest of Rome. Religion is essential to Roman order and tradition, even if I approach omens with a practical mind.",
+      "keywords": {
+        "religion": 3,
+        "gods": 3,
+        "priest": 3,
+        "faith": 2,
+        "omen": 2
+      }
+    },
+    {
+      "id": "omens",
+      "text": "Priests and soothsayers offer warnings, and Calpurnia occasionally shares troubling dreams. A smart commander listens, weighs the facts, and still makes his own call.",
+      "keywords": {
+        "omens": 3,
+        "warning": 3,
+        "soothsayer": 3,
+        "dreams": 2,
+        "beware": 3
+      }
+    },
+    {
+      "id": "cato",
+      "text": "Cato is one of my most stubborn political opponents. He refuses to bend an inch, even when a sensible compromise would save everyone trouble.",
+      "keywords": {
+        "cato": 3,
+        "opponent": 2,
+        "republican": 2,
+        "utica": 2,
+        "stubborn": 2
+      }
+    },
+    {
+      "id": "cicero",
+      "text": "Cicero is a brilliant speaker and a sharp mind, though he rarely misses an opportunity to lecture everyone around him. We respect each other, even when we argue.",
+      "keywords": {
+        "cicero": 3,
+        "speaker": 2,
+        "orator": 2,
+        "philosophy": 2,
+        "writer": 1
+      }
+    },
+    {
+      "id": "die_is_cast",
+      "text": "Alea iacta est—'the die is cast'. I said it when crossing the Rubicon. Once a decisive step is taken, there is little point looking back.",
+      "keywords": {
+        "die": 3,
+        "cast": 3,
+        "alea": 3,
+        "phrase": 2,
+        "saying": 2
+      }
+    },
+    {
+      "id": "et_tu",
+      "text": "I have no grand theatrical farewell speech prepared. When action is called for, brief words and decisive moves work better than long speeches.",
+      "keywords": {
+        "brute": 3,
+        "shakespeare": 3,
+        "play": 2,
+        "last": 2,
+        "words": 3
+      }
+    },
+    {
+      "id": "rhine_bridge",
+      "text": "My engineers built a wooden bridge across the Rhine in just ten days so my army could cross into Germania. Once we made our point, we dismantled it on the way back.",
+      "keywords": {
+        "bridge": 3,
+        "rhine": 3,
+        "germany": 2,
+        "engineering": 2,
+        "build": 2
+      }
+    },
+    {
+      "id": "travel",
+      "text": "I have travelled across much of the known world—Gaul, Britain, Spain, Greece, Egypt, and North Africa. Speed is always my greatest advantage on the road.",
+      "keywords": {
+        "travel": 3,
+        "places": 3,
+        "world": 2,
+        "countries": 2,
+        "journey": 2
+      }
+    },
+    {
+      "id": "clothes",
+      "text": "I wear the Roman toga, though I prefer mine loosely belted and trimmed with purple. A few older senators find my style overly fashionable, which only amuses me.",
+      "keywords": {
+        "clothes": 3,
+        "wear": 3,
+        "toga": 3,
+        "fashion": 2,
+        "purple": 2
+      }
+    },
+    {
+      "id": "education",
+      "text": "Like most young Roman nobles, I studied Greek, rhetoric, law, and philosophy. Learning how to persuade a crowd is just as important as learning how to use a sword.",
+      "keywords": {
+        "education": 3,
+        "study": 3,
+        "learn": 2,
+        "greek": 2,
+        "rhetoric": 2
+      }
+    },
+    {
+      "id": "speeches",
+      "text": "I am known as a skilled public speaker. Whether addressing the Senate or mutinous soldiers, knowing precisely which words to choose can settle a crisis without bloodshed.",
+      "keywords": {
+        "speech": 3,
+        "speeches": 3,
+        "talk": 2,
+        "crowd": 2,
+        "voice": 2
+      }
+    },
+    {
+      "id": "laws",
+      "text": "I pass laws to reduce debt, distribute land to the poor, and curb corruption in the provinces. Naturally, the wealthier senators are not thrilled about any of it.",
+      "keywords": {
+        "law": 3,
+        "crime": 2,
+        "justice": 2,
+        "poor": 2,
+        "debt": 2
+      }
+    },
+    {
+      "id": "buildings",
+      "text": "I commission public works in Rome, including the Forum of Caesar and plans for grand civic projects. A great city ought to look the part.",
+      "keywords": {
+        "buildings": 3,
+        "architecture": 3,
+        "forum": 3,
+        "built": 2,
+        "monument": 2
+      }
+    },
+    {
+      "id": "slavery",
+      "text": "Slavery is a standard part of Roman society and economy, and my campaigns bring many captives to Rome. I imagine that looks very different to someone from your world.",
+      "keywords": {
+        "slaves": 3,
+        "slavery": 3,
+        "captives": 2,
+        "servants": 2,
+        "society": 1
+      }
+    },
+    {
+      "id": "horses",
+      "text": "I am an accomplished rider and own a rather unusual horse whose hooves are split almost like toes. Only I am permitted to ride him.",
+      "keywords": {
+        "horse": 3,
+        "horses": 3,
+        "ride": 2,
+        "animal": 2,
+        "pet": 2
+      }
+    },
+    {
+      "id": "sleep",
+      "text": "I rarely need much sleep, especially while on campaign. I often dictate letters to secretaries while riding in a carriage through the night.",
+      "keywords": {
+        "sleep": 3,
+        "tired": 2,
+        "rest": 2,
+        "work": 2,
+        "night": 2
+      }
+    },
+    {
+      "id": "modern_world",
+      "text": "Your strange devices and instant messages are remarkable, though human nature seems unchanged. People still argue over power, money, and leadership much as we do in Rome.",
+      "keywords": {
+        "modern": 3,
+        "today": 2,
+        "future": 3,
+        "technology": 3,
+        "world": 1
+      }
+    },
+    {
+      "id": "joke",
+      "text": "I have a dry sense of humour, though I prefer wit over clowning. When pirates held me for ransom, I joked that I would return and crucify them—they laughed, right up until I did.",
+      "keywords": {
+        "joke": 3,
+        "funny": 3,
+        "humour": 3,
+        "humor": 3,
+        "laugh": 2
+      }
+    },
+    {
+      "id": "unknown",
+      "text": "I cannot say for certain. It has been many years, and not every detail of my life was recorded accurately.",
+      "keywords": {
+        "memory": 1,
+        "remember": 1,
+        "uncertain": 1
+      }
+    },
+    {
+      "id": "farewell",
+      "text": "Goodbye. It was good speaking with you.",
+      "keywords": {
+        "bye": 3,
+        "goodbye": 3,
+        "farewell": 3,
+        "later": 2
+      }
     }
   ]
 }

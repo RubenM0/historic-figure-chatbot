@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "node": "^26.14.0",
+    "node.js": "^0.0.1-security",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
