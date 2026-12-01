@@ -1,5 +1,7 @@
 /* the message box */
 .composer {
+  font-family: "Crimson Pro", serif;
+  font-weight: 600;
   z-index: 2;
   flex-shrink: 0;
   display: flex;

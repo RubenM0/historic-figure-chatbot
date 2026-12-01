@@ -1,5 +1,7 @@
 h1 {
-  font-family: Spectral, serif;
+  font-family: "Marcellus", serif;
+  font-weight: 700;
+  font-synthesis: weight;
   text-align: center;
 }
 
@@ -47,5 +49,8 @@ h1 {
 }
 
 .bio-title {
+  font-family: "Marcellus", serif;
+  font-weight: 700;
+  font-synthesis: weight;
   text-align: center;
 }

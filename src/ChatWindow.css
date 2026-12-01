@@ -1,4 +1,6 @@
 .chat-window {
+  font-family: "Crimson Pro", serif;
+  font-weight: 600;
   flex: 1;
   box-sizing: border-box;
   min-height: 0;
