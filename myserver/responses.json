@@ -393,16 +393,6 @@
       }
     },
     {
-      "id": "emperor",
-      "text": "I was never officially emperor. I was a dictator for life. Augustus, my adopted heir, became Rome's first emperor after my death.",
-      "keywords": {
-        "emperor": 3,
-        "dictator": 2,
-        "augustus": 2,
-        "ruler": 2
-      }
-    },
-    {
       "id": "wealth",
       "text": "I had considerable debts earlier in my career. Justly, my later military campaigns brought me my wealth and influence.",
       "keywords": {
@@ -554,17 +544,6 @@
         "home": 2,
         "streets": 2,
         "capital": 2
-      }
-    },
-    {
-      "id": "greeting",
-      "text": "Salve. Speak plainly and tell me what you wish to know. My time is always valuable, and I intend to spend it well.",
-      "keywords": {
-        "hello": 3,
-        "hi": 3,
-        "hey": 3,
-        "greetings": 3,
-        "salve": 3
       }
     },
     {
@@ -755,17 +734,6 @@
       }
     },
     {
-      "id": "modern_world",
-      "text": "Your strange devices and instant messages are remarkable, though human nature seems unchanged. People still argue over power, money, and leadership much as we do in Rome.",
-      "keywords": {
-        "modern": 3,
-        "today": 2,
-        "future": 3,
-        "technology": 3,
-        "world": 1
-      }
-    },
-    {
       "id": "joke",
       "text": "I have a dry sense of humour, though I prefer wit over clowning. When pirates held me for ransom, I joked that I would return and crucify them—they laughed, right up until I did.",
       "keywords": {
@@ -783,16 +751,6 @@
         "memory": 1,
         "remember": 1,
         "uncertain": 1
-      }
-    },
-    {
-      "id": "farewell",
-      "text": "Goodbye. It was good speaking with you.",
-      "keywords": {
-        "bye": 3,
-        "goodbye": 3,
-        "farewell": 3,
-        "later": 2
       }
     }
   ]
