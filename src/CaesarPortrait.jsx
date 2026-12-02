@@ -6,6 +6,7 @@ const PORTRAITS = {
   thinking: "/images/Caesar%20thinking.png",
   happy: "/images/Caesar%20happy.png",
   angry: "/images/Caesar%20angry.png",
+  raging: "/images/Caesar%20raging.png",
 }
 
 const ALT = {
@@ -13,6 +14,7 @@ const ALT = {
   thinking: "Julius Caesar, thinking",
   happy: "Julius Caesar, happy",
   angry: "Julius Caesar, angry",
+  raging: "Julius Caesar, raging",
 }
 
 // Set images based on mood
