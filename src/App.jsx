@@ -104,6 +104,7 @@ const FALLBACK_LINES = [
 ]
 
 function portraitMood(messages, thinking, holdingReaction) {
+  if (messages.length === 0 && !thinking) return "statue"
   if (thinking) return "thinking"
   if (!holdingReaction) return "idle"
   for (let index = messages.length - 1; index >= 0; index--) {
