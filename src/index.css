@@ -70,6 +70,25 @@
   color-scheme: dark;
 }
 
+:root[data-theme="dusk"] {
+  --bg: #b66f55;
+  --text: #241711;
+  --muted: #6b3d31;
+  --line: #8d5534;
+  --ink: #6f3f2a;
+  --cream: #fff1cf;
+  --parchment: #e6c19a;
+  --ink-text: #382214;
+  --edge: #7d4a32;
+  --control-bg: #dfb17e;
+  --control-hover: #c98e60;
+  --control-text: #342017;
+  --control-border: #76502f;
+  --panel-bg: #e6c79f;
+  --muted-text: #65412f;
+  color-scheme: light;
+}
+
 html {
   font-family: Spectral, serif;
   font-size: 16px;
@@ -95,6 +114,10 @@ body {
 
 :root[data-theme="night"] body {
   background-image: url("/images/night%20rome.png");
+}
+
+:root[data-theme="dusk"] body {
+  background-image: url("/images/Dusk%20Rome.png");
 }
 
 :root[data-contrast="high"] body :is(

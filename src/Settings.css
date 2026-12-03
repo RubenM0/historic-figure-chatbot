@@ -113,45 +113,59 @@
   cursor: pointer;
 }
 
-.settings-theme-toggle {
-  justify-content: flex-start;
-  gap: 0.6rem;
-}
-
-.settings-theme-toggle input {
-  appearance: none;
-  position: relative;
-  width: 2.75rem;
-  height: 1.5rem;
-  margin: 0 auto;
+.settings-theme-picker {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem;
   border: 1px solid var(--control-border);
-  border-radius: 999px;
-  background: var(--panel-bg);
-  transition: background-color 0.15s ease;
+  border-radius: 6px;
+  background: var(--control-bg);
+  color: var(--control-text);
 }
 
-.settings-theme-toggle input::before {
-  content: "";
+.settings-theme-picker legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.settings-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.settings-theme-options label {
+  position: relative;
+  cursor: pointer;
+}
+
+.settings-theme-options input {
   position: absolute;
-  top: 0.15rem;
-  left: 0.15rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.settings-theme-options span {
+  display: block;
+  min-height: 2.25rem;
+  box-sizing: border-box;
+  padding: 0.45rem 0.25rem;
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  background: var(--panel-bg);
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.settings-theme-options input:checked + span {
   background: var(--control-border);
-  transition: transform 0.15s ease;
+  color: var(--cream);
+  font-weight: 600;
 }
 
-.settings-theme-toggle input:checked {
-  background: var(--control-hover);
-}
-
-.settings-theme-toggle input:checked::before {
-  transform: translateX(1.25rem);
-  background: var(--control-text);
-}
-
-.settings-theme-toggle input:focus-visible {
+.settings-theme-options input:focus-visible + span {
   outline: 2px solid var(--control-text);
   outline-offset: 2px;
 }

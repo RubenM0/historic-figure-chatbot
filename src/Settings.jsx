@@ -19,11 +19,13 @@ export default function Settings() {
       return false
     }
   })
-  const [nightMode, setNightMode] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem("night-mode") === "true"
+      const stored = localStorage.getItem("theme")
+      if (stored === "day" || stored === "dusk" || stored === "night") return stored
+      return "day"
     } catch {
-      return false
+      return "day"
     }
   })
 
@@ -49,15 +51,16 @@ export default function Settings() {
   useEffect(() => {
     document.documentElement.style.setProperty("--chat-text-size", `${textSize}px`)
     document.documentElement.dataset.contrast = highContrast ? "high" : "normal"
-    document.documentElement.dataset.theme = nightMode ? "night" : "day"
+    document.documentElement.dataset.theme = theme
     try {
       localStorage.setItem("text-size", String(textSize))
       localStorage.setItem("high-contrast", String(highContrast))
-      localStorage.setItem("night-mode", String(nightMode))
+      localStorage.setItem("theme", theme)
+      localStorage.removeItem("night-mode")
     } catch {
       return
     }
-  }, [textSize, highContrast, nightMode])
+  }, [textSize, highContrast, theme])
 
   return (
     <div className="settings-wrapper" ref={wrapperRef}>
@@ -100,17 +103,24 @@ export default function Settings() {
               onChange={(event) => setHighContrast(event.target.checked)}
             />
           </label>
-          <label className="settings-toggle settings-theme-toggle">
-            <span>Day</span>
-            <input
-              type="checkbox"
-              role="switch"
-              aria-label="Night mode"
-              checked={nightMode}
-              onChange={(event) => setNightMode(event.target.checked)}
-            />
-            <span>Night</span>
-          </label>
+          <fieldset className="settings-theme-picker">
+            <legend>Scene theme</legend>
+            <div className="settings-theme-options">
+              {["day", "dusk", "night"].map((option) => (
+                <label key={option}>
+                  <input
+                    type="radio"
+                    name="scene-theme"
+                    value={option}
+                    aria-label={`${option[0].toUpperCase() + option.slice(1)} theme`}
+                    checked={theme === option}
+                    onChange={() => setTheme(option)}
+                  />
+                  <span>{option[0].toUpperCase() + option.slice(1)}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </aside>
       )}
     </div>
