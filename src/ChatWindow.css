@@ -1,5 +1,6 @@
 .chat-window {
   font-family: "Crimson Pro", serif;
+  font-size: var(--chat-text-size, 16px);
   font-weight: 600;
   flex: 1;
   box-sizing: border-box;
@@ -34,6 +35,11 @@
   background: var(--parchment);
   color: var(--ink-text);
   border: 1px solid var(--edge);
+}
+
+:root[data-contrast="high"] .chat-message {
+  border: 2px solid #000000;
+  font-weight: 700;
 }
 
 .chat-typing {

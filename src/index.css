@@ -67,3 +67,18 @@ body {
   background-position: center;
   background-repeat: no-repeat;
 }
+
+:root[data-contrast="high"] body :is(
+  h1,
+  h2,
+  h3,
+  p,
+  span,
+  label,
+  button,
+  input,
+  textarea,
+  output
+) {
+  font-weight: 700;
+}

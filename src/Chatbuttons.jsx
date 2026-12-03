@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './Chatbuttons.css'
 
 function chatLabel(chat) {
@@ -29,7 +29,19 @@ export default function Chatbuttons({
   onResetSaved,
 }) {
   const fileRef = useRef(null)
+  const chatMenuRef = useRef(null)
   const [chatsOpen, setChatsOpen] = useState(false)
+
+  useEffect(() => {
+    if (!chatsOpen) return undefined
+
+    function closeOnOutsideClick(event) {
+      if (!chatMenuRef.current?.contains(event.target)) setChatsOpen(false)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
+  }, [chatsOpen])
 
   function openImport() {
     if (disabled) return
@@ -44,7 +56,7 @@ export default function Chatbuttons({
 
   return (
     <nav className="chat-buttons" aria-label="Chat actions">
-      <div className="chat-menu">
+      <div className="chat-menu" ref={chatMenuRef}>
         <button
           className="chat-action-button"
           type="button"
