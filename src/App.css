@@ -34,6 +34,10 @@ h1 {
   pointer-events: none;
 }
 
+:root[data-theme="night"] .chat-parchment {
+  filter: brightness(0.55) sepia(0.35) hue-rotate(185deg) saturate(0.7);
+}
+
 .chat-panel {
   position: relative;
   box-sizing: border-box;

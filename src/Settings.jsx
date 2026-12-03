@@ -19,6 +19,13 @@ export default function Settings() {
       return false
     }
   })
+  const [nightMode, setNightMode] = useState(() => {
+    try {
+      return localStorage.getItem("night-mode") === "true"
+    } catch {
+      return false
+    }
+  })
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -42,13 +49,15 @@ export default function Settings() {
   useEffect(() => {
     document.documentElement.style.setProperty("--chat-text-size", `${textSize}px`)
     document.documentElement.dataset.contrast = highContrast ? "high" : "normal"
+    document.documentElement.dataset.theme = nightMode ? "night" : "day"
     try {
       localStorage.setItem("text-size", String(textSize))
       localStorage.setItem("high-contrast", String(highContrast))
+      localStorage.setItem("night-mode", String(nightMode))
     } catch {
       return
     }
-  }, [textSize, highContrast])
+  }, [textSize, highContrast, nightMode])
 
   return (
     <div className="settings-wrapper" ref={wrapperRef}>
@@ -90,6 +99,17 @@ export default function Settings() {
               checked={highContrast}
               onChange={(event) => setHighContrast(event.target.checked)}
             />
+          </label>
+          <label className="settings-toggle settings-theme-toggle">
+            <span>Day</span>
+            <input
+              type="checkbox"
+              role="switch"
+              aria-label="Night mode"
+              checked={nightMode}
+              onChange={(event) => setNightMode(event.target.checked)}
+            />
+            <span>Night</span>
           </label>
         </aside>
       )}

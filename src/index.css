@@ -35,6 +35,12 @@
   --parchment: #f6f0e4;
   --ink-text: #2a2118;
   --edge: #6b5340;
+  --control-bg: #f4e4bc;
+  --control-hover: #ead196;
+  --control-text: #2c1e16;
+  --control-border: #8b5a2b;
+  --panel-bg: #f9efd6;
+  --muted-text: #5c4033;
   --max: 1120px;
   --sans: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   color: var(--text);
@@ -43,6 +49,25 @@
   font: 16px/1.5 var(--sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="night"] {
+  --bg: #080d1a;
+  --text: #f3e5c7;
+  --muted: #d1bd98;
+  --line: #c3924c;
+  --ink: #d39a43;
+  --cream: #211a22;
+  --parchment: #22263a;
+  --ink-text: #f3e5c7;
+  --edge: #ba8740;
+  --control-bg: #20243a;
+  --control-hover: #303650;
+  --control-text: #f3e5c7;
+  --control-border: #ba8740;
+  --panel-bg: #161b2c;
+  --muted-text: #d1bd98;
+  color-scheme: dark;
 }
 
 html {
@@ -66,6 +91,10 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+:root[data-theme="night"] body {
+  background-image: url("/images/night%20rome.png");
 }
 
 :root[data-contrast="high"] body :is(
