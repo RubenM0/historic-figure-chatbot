@@ -166,7 +166,15 @@ function App() {
     setThinking(true)
 
     const id = nextId.current++
-    const withUser = [...messages, { id, role: "user", text }]
+    const withUser = [...messages, {
+  id,
+  role: "user",
+  text,
+  time: new Date().toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit'
+  })
+}]
     setMessages(withUser)
     persistOpenChat(withUser)
 
@@ -187,7 +195,15 @@ function App() {
       if (!data.reply) return
 
       const replyId = nextId.current++
-      const figure = { id: replyId, role: "figure", text: data.reply }
+      const figure = {
+  id: replyId,
+  role: "figure",
+  text: data.reply,
+  time: new Date().toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit'
+  })
+}
       if (typeof data.id === "string") figure.card = data.id
       const withReply = [...withUser, figure]
       setMessages(withReply)
@@ -336,7 +352,11 @@ function App() {
           aria-hidden="true"
         />
         <section className="chat-panel" aria-label="Chat">
-          <ChatWindow messages={messages} thinking={thinking} />
+          <ChatWindow
+            messages={messages}
+            thinking={thinking}
+            onSuggestedQuestion={handleSend}
+          />
           <Composer onSend={handleSend} disabled={thinking} />
         </section>
         <CaesarPortrait mood={mood} />
