@@ -211,6 +211,18 @@ function phraseReply(message) {
     if (words.includes("salad") && words.includes("caesar")) {
         return findReply("salad")
     }
+    // Calling him weak, or just saying "weak" or "weakest".
+    // "was the army weak" is not this insult, so "weak" is not a scoring keyword.
+    const addressed = words.includes("you") || words.includes("youre")
+        || words.includes("caesar") || words.includes("julius")
+    const insult = words.includes("weak") || words.includes("weaker")
+        || words.includes("weakest") || words.includes("weakling")
+    const onlyWeak = words.length > 0 && words.every((word) => {
+        return word === "weak" || word === "weakest"
+    })
+    if ((addressed && insult) || onlyWeak) {
+        return findReply("weak")
+    }
     const phrases = [
         [/\bgood\s+(morning|evening|afternoon)\b/, "greeting"],
         [/\bdie\s+is\s+cast\b/, "die_is_cast"],

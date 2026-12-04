@@ -22,6 +22,11 @@
       }
     },
     {
+      "id": "weak",
+      "text": "Weak?! I came, I saw, I conquered. Call me that again, furcifer, and you will regret it.",
+      "keywords": {}
+    },
+    {
       "id": "greeting",
       "text": "Salve, I'm Julius Caesar",
       "keywords": {

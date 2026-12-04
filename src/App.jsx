@@ -111,8 +111,8 @@ function portraitMood(messages, thinking, holdingReaction) {
     const message = messages[index]
     if (message.role !== "figure") continue
 
-    // For the special case joke (card is message id)
-    if (message.card === "salad") return "raging"
+    // Insult cards use the raging portrait
+    if (message.card === "salad" || message.card === "weak") return "raging"
     if (FALLBACK_LINES.includes(message.text)) return "angry"
     return "happy"
   }
