@@ -153,7 +153,8 @@
         "wife": 3,
         "wives": 3,
         "cornelia": 2,
-        "calpurnia": 2
+        "calpurnia": 2,
+        "pompeia": 3
       }
     },
     {
@@ -169,14 +170,28 @@
       }
     },
     {
+      "id": "julia",
+      "text": "Julia was my daughter with Cornelia. I also had two sisters, both named Julia.",
+      "keywords": {
+        "julia": 5
+      }
+    },
+    {
       "id": "cleopatra",
       "text": "Cleopatra was the queen of Egypt. We were lovers. Together we formed an important political alliance.",
       "keywords": {
         "cleopatra": 3,
         "egypt": 2,
         "queen": 2,
-        "lover": 2,
-        "love": 2
+        "lover": 2
+      }
+    },
+    {
+      "id": "love",
+      "text": "I am best remembered for Cleopatra. My marriages to Cornelia, Pompeia and Calpurnia were not the same thing.",
+      "keywords": {
+        "love": 2,
+        "loved": 2
       }
     },
     {
@@ -264,6 +279,14 @@
         "victory": 2,
         "alesia": 2,
         "pharsalus": 2
+      }
+    },
+    {
+      "id": "achievements",
+      "text": "The conquest of Gaul, my victory at Pharsalus, and the Julian calendar. Those are the achievements I would name.",
+      "keywords": {
+        "achievement": 4,
+        "achievements": 4
       }
     },
     {
@@ -758,6 +781,11 @@
         "humor": 3,
         "laugh": 2
       }
+    },
+    {
+      "id": "topics",
+      "text": "I can speak of Gaul, the Rubicon, Cleopatra, my family, the Ides of March, and the calendar I introduced. Ask of those.",
+      "keywords": {}
     },
     {
       "id": "unknown",
