@@ -31,6 +31,7 @@
       "id": "greeting",
       "text": "Salve, I'm Julius Caesar",
       "keywords": {
+        "ciao": 2,
         "hello": 2,
         "hi": 2,
         "greetings": 2,
