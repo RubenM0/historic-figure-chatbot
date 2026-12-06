@@ -340,11 +340,7 @@ function App() {
         onDeleteSaved={handleDeleteSaved}
         onResetSaved={handleResetSaved}
       />
-      <h1>Historic Figure Chatbot</h1>
-
-      <section id="bio">
-        <h2 className="bio-title">Julius Caesar</h2>
-      </section>
+      <h1>Julius Caesar Chatbot</h1>
       <div className="chat-stage">
         <img
           className="chat-parchment"
