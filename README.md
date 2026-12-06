@@ -20,8 +20,7 @@ npm.cmd install
 cd historic-figure-chatbot/myserver
 node index.js
 ```
-
-<img width="2559" height="1599" alt="image" src="https://github.com/user-attachments/assets/b1c7dd1c-2e62-48e8-9635-d4015c472d2f" />
-<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/e297ec33-cbca-4953-afa1-d04856756aa6" />
-<img width="2559" height="1598" alt="image" src="https://github.com/user-attachments/assets/3e662f2a-3253-456c-9ccb-6933c5910ad6" />
-<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/d9522b7e-337b-4f46-8c4d-de51a0e45612" />
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/80a3aeac-ac47-460e-ae7b-fa7cb1648203" />
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/d99db2a5-55b2-4866-9b93-e9d10a29b508" />
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/e76e2f80-a55c-4f06-992c-d62fa88ae736" />
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/17cf503f-97fc-43e2-9afa-0086785bebb3" />
