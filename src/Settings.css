@@ -1,54 +1,173 @@
 .settings-wrapper {
-    position: fixed;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: 20px;
-    z-index: 1000;
-    font-family: Spectral, serif;
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 20px;
+  z-index: 1000;
+  font-family: Spectral, serif;
 }
 
 .settings-button {
-    box-sizing: border-box;
-    width: clamp(10rem, 18vw, 13rem);
-    min-height: 3.5rem;
-    background-color: #f4e4bc;
-    color: #2c1e16;
-    border: 2px solid #8b5a2b;
-    border-radius: 6px;
-    padding: 0.8rem 1rem;
-    font: inherit;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    transition: background-color 0.2s ease, transform 0.1s ease;
+  box-sizing: border-box;
+  width: clamp(10rem, 18vw, 13rem);
+  min-height: 3.5rem;
+  background-color: var(--control-bg);
+  color: var(--control-text);
+  border: 2px solid var(--control-border);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .settings-button:hover {
-  background-color: #ead196;
+  background-color: var(--control-hover);
 }
 
 .settings-button:active {
   transform: scale(0.98);
 }
 
-.settings-dropdown {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  margin-bottom: 8px;
-  width: 220px;
-  background-color: #f9efd6;
-  border: 2px solid #8b5a2b;
-  border-radius: 6px;
-  padding: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  color: #2c1e16;
+.settings-button:focus-visible {
+  outline: 2px solid var(--control-text);
+  outline-offset: 3px;
 }
 
-.settings-placeholder {
+.settings-side-menu {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: min(70vh, 30rem);
+  box-sizing: border-box;
+  padding: 1.25rem;
+  overflow-y: auto;
+  background-color: var(--panel-bg);
+  border: 2px solid var(--control-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: var(--control-text);
+}
+
+.settings-side-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.settings-side-heading h2 {
   margin: 0;
-  font-size: 0.9rem;
-  font-style: italic;
-  color: #5c4033;
+  font-family: "Marcellus", serif;
+  font-size: 1.25rem;
+}
+
+.settings-option,
+.settings-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--control-bg);
+  color: var(--control-text);
+}
+
+.settings-option {
+  margin-bottom: 0.75rem;
+}
+
+.settings-option label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.settings-option output {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.settings-option input {
+  width: 100%;
+  accent-color: var(--control-border);
+  cursor: pointer;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.settings-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--control-text);
+  cursor: pointer;
+}
+
+.settings-theme-picker {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--control-bg);
+  color: var(--control-text);
+}
+
+.settings-theme-picker legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.settings-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.settings-theme-options label {
+  position: relative;
+  cursor: pointer;
+}
+
+.settings-theme-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.settings-theme-options span {
+  display: block;
+  min-height: 2.25rem;
+  box-sizing: border-box;
+  padding: 0.45rem 0.25rem;
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  background: var(--panel-bg);
   text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.settings-theme-options input:checked + span {
+  background: var(--control-border);
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.settings-theme-options input:focus-visible + span {
+  outline: 2px solid var(--control-text);
+  outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
