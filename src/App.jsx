@@ -93,14 +93,27 @@ function downloadChat(chat) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-// Set Ceasar image according to mood
+// Set Ceasar image to angry if the question is invalid
+const FALLBACK_LINES = [
+  "I do not take your meaning.",
+  "I am not sure what you mean. I cannot conquer a question I do not understand.",
+  "I do not follow. I have conquered much, but I cannot know everything.",
+  "I am unfamiliar with that subject. Even Julius Caesar cannot know everything.",
+  "That makes little sense to me. I expect more clarity from those who wish to be understood.",
+  "I cannot give you an answer when I do not understand the question.",
+]
+
 function portraitMood(messages, thinking, holdingReaction) {
+  if (messages.length === 0 && !thinking) return "statue"
   if (thinking) return "thinking"
   if (!holdingReaction) return "idle"
   for (let index = messages.length - 1; index >= 0; index--) {
     const message = messages[index]
     if (message.role !== "figure") continue
-    if (message.text === "I do not take your meaning.") return "angry"
+
+    // Insult cards use the raging portrait
+    if (message.card === "salad" || message.card === "weak") return "raging"
+    if (FALLBACK_LINES.includes(message.text)) return "angry"
     return "happy"
   }
   return "idle"
@@ -154,7 +167,15 @@ function App() {
     setThinking(true)
 
     const id = nextId.current++
-    const withUser = [...messages, { id, role: "user", text }]
+    const withUser = [...messages, {
+  id,
+  role: "user",
+  text,
+  time: new Date().toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit'
+  })
+}]
     setMessages(withUser)
     persistOpenChat(withUser)
 
@@ -175,7 +196,17 @@ function App() {
       if (!data.reply) return
 
       const replyId = nextId.current++
-      const withReply = [...withUser, { id: replyId, role: "figure", text: data.reply }]
+      const figure = {
+  id: replyId,
+  role: "figure",
+  text: data.reply,
+  time: new Date().toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit'
+  })
+}
+      if (typeof data.id === "string") figure.card = data.id
+      const withReply = [...withUser, figure]
       setMessages(withReply)
       persistOpenChat(withReply)
       armIdleTimer()
@@ -309,11 +340,7 @@ function App() {
         onDeleteSaved={handleDeleteSaved}
         onResetSaved={handleResetSaved}
       />
-      <h1>Historic Figure Chatbot</h1>
-
-      <section id="bio">
-        <h2 className="bio-title">Julius Caesar</h2>
-      </section>
+      <h1>Julius Caesar Chatbot</h1>
       <div className="chat-stage">
         <img
           className="chat-parchment"
@@ -322,7 +349,11 @@ function App() {
           aria-hidden="true"
         />
         <section className="chat-panel" aria-label="Chat">
-          <ChatWindow messages={messages} thinking={thinking} />
+          <ChatWindow
+            messages={messages}
+            thinking={thinking}
+            onSuggestedQuestion={handleSend}
+          />
           <Composer onSend={handleSend} disabled={thinking} />
         </section>
         <CaesarPortrait mood={mood} />
