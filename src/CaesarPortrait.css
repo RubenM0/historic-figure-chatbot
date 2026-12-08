@@ -1,21 +1,108 @@
-.caesar-img {
+.caesar-portrait {
   position: absolute;
-  left: -43%;
-  bottom: 5%;
+  left: -57%;
+  bottom: 0;
   z-index: 1;
   width: min(16rem, 45%);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: scale(1.25);
+  transform-origin: bottom left;
+  --caesar-light-low: 0.1;
+  --caesar-light-mid: 0.18;
+  --caesar-light-high: 0.28;
+}
+
+.caesar-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
   object-position: center;
   border-radius: 8px;
-  pointer-events: none;
+}
+
+:root[data-theme="dusk"] .caesar-img {
+  filter: brightness(0.9);
+}
+
+:root[data-theme="night"] .caesar-img {
+  filter: brightness(0.72);
+}
+
+.caesar-edge-light {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 202, 115, 0.7),
+    rgba(255, 140, 50, 0.28) 9%,
+    transparent 24%
+  );
+  mix-blend-mode: screen;
+  opacity: var(--caesar-light-low);
+  -webkit-mask-image: var(--caesar-portrait-mask);
+  mask-image: var(--caesar-portrait-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: caesar-left-edge-flicker 2.2s steps(1, end) infinite;
+}
+
+:root[data-theme="dusk"] .caesar-portrait {
+  --caesar-light-low: 0.18;
+  --caesar-light-mid: 0.32;
+  --caesar-light-high: 0.46;
+}
+
+:root[data-theme="dusk"] .caesar-edge-light {
+  animation-duration: 1.7s;
+}
+
+:root[data-theme="night"] .caesar-portrait {
+  --caesar-light-low: 0.2;
+  --caesar-light-mid: 0.36;
+  --caesar-light-high: 0.52;
+}
+
+:root[data-theme="night"] .caesar-edge-light {
+  animation-duration: 1.45s;
+}
+
+@keyframes caesar-left-edge-flicker {
+  0%,
+  100% {
+    opacity: var(--caesar-light-low);
+  }
+  24% {
+    opacity: var(--caesar-light-high);
+  }
+  25% {
+    opacity: var(--caesar-light-mid);
+  }
+  61% {
+    opacity: var(--caesar-light-high);
+  }
+  62% {
+    opacity: var(--caesar-light-low);
+  }
 }
 
 @media (max-width: 1050px) {
-  .caesar-img {
-    left: -8%;
-    bottom: 0;
+  .caesar-portrait {
     width: min(7.5rem, 36%);
+    left: calc(min(7.5rem, 36%) * -1.25);
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caesar-edge-light {
+    animation: none;
   }
 }

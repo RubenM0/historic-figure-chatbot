@@ -104,14 +104,15 @@ const FALLBACK_LINES = [
 ]
 
 function portraitMood(messages, thinking, holdingReaction) {
+  if (messages.length === 0 && !thinking) return "statue"
   if (thinking) return "thinking"
   if (!holdingReaction) return "idle"
   for (let index = messages.length - 1; index >= 0; index--) {
     const message = messages[index]
     if (message.role !== "figure") continue
 
-    // For the special case joke (card is message id)
-    if (message.card === "salad") return "raging"
+    // Insult cards use the raging portrait
+    if (message.card === "salad" || message.card === "weak") return "raging"
     if (FALLBACK_LINES.includes(message.text)) return "angry"
     return "happy"
   }
@@ -339,11 +340,7 @@ function App() {
         onDeleteSaved={handleDeleteSaved}
         onResetSaved={handleResetSaved}
       />
-      <h1>Historic Figure Chatbot</h1>
-
-      <section id="bio">
-        <h2 className="bio-title">Julius Caesar</h2>
-      </section>
+      <h1>Julius Caesar Chatbot</h1>
       <div className="chat-stage">
         <img
           className="chat-parchment"

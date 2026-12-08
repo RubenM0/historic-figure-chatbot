@@ -2,6 +2,7 @@ import './CaesarPortrait.css'
 
 // Get images
 const PORTRAITS = {
+  statue: "/images/statue.png",
   idle: "/images/Idle%20Caesar.png",
   thinking: "/images/Caesar%20thinking.png",
   happy: "/images/Caesar%20happy.png",
@@ -10,6 +11,7 @@ const PORTRAITS = {
 }
 
 const ALT = {
+  statue: "Statue of Julius Caesar",
   idle: "Julius Caesar, idle",
   thinking: "Julius Caesar, thinking",
   happy: "Julius Caesar, happy",
@@ -22,11 +24,13 @@ function CaesarPortrait({ mood }) {
   const face = PORTRAITS[mood] ? mood : "idle"
 
   return (
-    <img
-      className="caesar-img"
-      src={PORTRAITS[face]}
-      alt={ALT[face]}
-    />
+    <div
+      className="caesar-portrait"
+      style={{ "--caesar-portrait-mask": `url("${PORTRAITS[face]}")` }}
+    >
+      <img className="caesar-img" src={PORTRAITS[face]} alt={ALT[face]} />
+      <span className="caesar-edge-light" aria-hidden="true" />
+    </div>
   )
 }
 

@@ -20,7 +20,7 @@ export default function Composer({ onSend, disabled }) {
         type="text"
         value={text}
         onChange={(event) => setText(event.target.value)}
-        placeholder="Ask Ceasar a question"
+        placeholder="Ask Caesar a question"
         aria-label="Message"
       />
       <button className="composer-button" type="submit" aria-label="Send message" disabled={disabled}>

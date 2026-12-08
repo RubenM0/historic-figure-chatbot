@@ -18,13 +18,20 @@
         "romaine": 4,
         "crouton": 3,
         "anchovy": 3,
-        "parmesan": 3
+        "parmesan": 3,
+        "salads": 4
       }
+    },
+    {
+      "id": "weak",
+      "text": "Weak?! I came, I saw, I conquered. Call me that again, furcifer, and you will regret it.",
+      "keywords": {}
     },
     {
       "id": "greeting",
       "text": "Salve, I'm Julius Caesar",
       "keywords": {
+        "ciao": 2,
         "hello": 2,
         "hi": 2,
         "greetings": 2,
@@ -67,6 +74,7 @@
       "keywords": {
         "britain": 5,
         "britian": 5,
+        "british": 2,
         "invade": 3,
         "invaded": 3,
         "invasion": 3
@@ -117,6 +125,7 @@
       "keywords": {
         "childhood": 3,
         "young": 2,
+        "younger": 2,
         "growing": 2,
         "school": 2,
         "family": 1
@@ -141,7 +150,9 @@
         "parents": 3,
         "father": 2,
         "mother": 2,
-        "siblings": 2
+        "siblings": 2,
+        "sister": 2,
+        "sisters": 2
       }
     },
     {
@@ -164,6 +175,7 @@
         "children": 3,
         "child": 3,
         "son": 2,
+        "sons": 2,
         "daughter": 2,
         "kids": 2,
         "caesarion": 3
@@ -183,7 +195,11 @@
         "cleopatra": 3,
         "egypt": 2,
         "queen": 2,
-        "lover": 2
+        "lover": 2,
+        "lovers": 2,
+        "love": 2,
+        "loved": 2,
+        "egyptian": 2
       }
     },
     {
@@ -200,6 +216,7 @@
       "keywords": {
         "pompey": 3,
         "rival": 2,
+        "rivals": 2,
         "enemy": 2,
         "pharsalus": 3
       }
@@ -211,6 +228,7 @@
         "brutus": 3,
         "betrayal": 3,
         "betray": 3,
+        "betrayed": 3,
         "friend": 2,
         "trust": 2
       }
@@ -223,7 +241,9 @@
         "cross": 2,
         "river": 2,
         "civil": 2,
-        "war": 1
+        "war": 1,
+        "wars": 1,
+        "crossed": 2
       }
     },
     {
@@ -233,7 +253,9 @@
         "gaul": 4,
         "gauls": 4,
         "france": 2,
+        "french": 2,
         "conquer": 2,
+        "conquered": 2,
         "campaign": 2
       }
     },
@@ -252,6 +274,7 @@
       "text": "My soldiers were essential to my success. I expected discipline and loyalty from them, and I made sure they were rewarded for their service.",
       "keywords": {
         "army": 3,
+        "armies": 3,
         "soldiers": 3,
         "legions": 3,
         "military": 2,
@@ -315,6 +338,7 @@
       "text": "I wanted power because I believed I could lead Rome better than those who were already in charge. I won't pretend ambition had nothing to do with it.",
       "keywords": {
         "power": 3,
+        "powerful": 2,
         "ambition": 3,
         "ambitious": 3,
         "control": 2,
@@ -326,6 +350,7 @@
       "text": "I was offered royal honours, but I did not accept the title of king. Romans have never been particularly fond of kings.",
       "keywords": {
         "king": 3,
+        "kings": 3,
         "kingship": 3,
         "crown": 2,
         "royal": 2,
@@ -352,6 +377,8 @@
         "murder": 3,
         "death": 2,
         "stabbed": 3,
+        "stab": 3,
+        "kill": 2,
         "die": 3,
         "died": 3
       }
@@ -372,6 +399,7 @@
       "keywords": {
         "why": 1,
         "killed": 2,
+        "kill": 2,
         "die": 2,
         "died": 2,
         "murdered": 2,
@@ -396,6 +424,7 @@
       "text": "I understood the risks of politics and war. Fear is natural, but allowing it to control your decisions is another matter.",
       "keywords": {
         "fear": 3,
+        "fears": 3,
         "afraid": 3,
         "scared": 3,
         "death": 1,
@@ -443,6 +472,7 @@
         "wealth": 3,
         "rich": 2,
         "debt": 2,
+        "debts": 2,
         "gold": 1
       }
     },
@@ -465,7 +495,9 @@
         "remembered": 3,
         "history": 2,
         "july": 2,
-        "augustus": 2
+        "augustus": 2,
+        "octavian": 2,
+        "heir": 2
       }
     },
     {
@@ -508,7 +540,9 @@
       "keywords": {
         "food": 3,
         "eat": 3,
+        "ate": 2,
         "drink": 2,
+        "drank": 2,
         "diet": 2
       }
     },
@@ -517,8 +551,10 @@
       "text": "I wrote accounts of my campaigns in Gaul and the civil war. I kept the language clear and direct—there is no need to exaggerate when the victories speak for themselves.",
       "keywords": {
         "write": 3,
+        "wrote": 3,
         "writing": 3,
         "books": 3,
+        "book": 3,
         "author": 2,
         "commentaries": 2
       }
@@ -553,6 +589,7 @@
         "forgive": 3,
         "mercy": 3,
         "pardon": 3,
+        "pardoned": 3,
         "enemies": 1,
         "clemency": 2
       }
@@ -572,6 +609,7 @@
       "text": "When I was not on campaign or in the Senate, I enjoyed reading, writing poetry, and studying rhetoric. Sharp words are often just as useful as sharp swords.",
       "keywords": {
         "hobbies": 3,
+        "hobby": 3,
         "free": 2,
         "fun": 3,
         "relax": 2
@@ -605,6 +643,7 @@
       "keywords": {
         "religion": 3,
         "gods": 3,
+        "god": 3,
         "priest": 3,
         "pontifex": 3,
         "faith": 2,
@@ -619,6 +658,7 @@
         "warning": 3,
         "soothsayer": 3,
         "dreams": 2,
+        "dream": 2,
         "beware": 3
       }
     },
@@ -667,6 +707,7 @@
         "bridge": 3,
         "rhine": 3,
         "germany": 2,
+        "germania": 2,
         "engineering": 2,
         "build": 2
       }
@@ -676,6 +717,8 @@
       "text": "I have travelled across much of the known world—Gaul, Britain, Spain, Greece, Egypt, and North Africa. Speed is always my greatest advantage on the road.",
       "keywords": {
         "travel": 3,
+        "travelled": 3,
+        "traveled": 3,
         "places": 3,
         "world": 2,
         "countries": 2,
@@ -687,6 +730,7 @@
       "text": "I wear the Roman toga, though I prefer mine loosely belted and trimmed with purple. A few older senators find my style overly fashionable, which only amuses me.",
       "keywords": {
         "clothes": 3,
+        "clothing": 3,
         "wear": 3,
         "toga": 3,
         "fashion": 2,
@@ -700,6 +744,7 @@
         "education": 3,
         "study": 3,
         "learn": 2,
+        "learned": 2,
         "greek": 2,
         "rhetoric": 2
       }
@@ -722,9 +767,11 @@
         "law": 3,
         "laws": 3,
         "crime": 2,
+        "crimes": 2,
         "justice": 2,
         "poor": 2,
-        "debt": 2
+        "debt": 2,
+        "debts": 2
       }
     },
     {
@@ -743,6 +790,7 @@
       "text": "Slavery is a standard part of Roman society and economy, and my campaigns bring many captives to Rome. I imagine that looks very different to someone from your world.",
       "keywords": {
         "slaves": 3,
+        "slave": 3,
         "slavery": 3,
         "captives": 2,
         "servants": 2,
@@ -776,6 +824,7 @@
       "text": "I have a dry sense of humour, though I prefer wit over clowning. When pirates held me for ransom, I joked that I would return and crucify them—they laughed, right up until I did.",
       "keywords": {
         "joke": 3,
+        "jokes": 3,
         "funny": 3,
         "humour": 3,
         "humor": 3,
