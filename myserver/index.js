@@ -203,6 +203,24 @@ function findReply(id) {
     return responses.replies.find((item) => item.id === id) || null
 }
 
+// Rather than using keywords, check for certain strings when asking him what he can tell you about
+function asksWhatHeKnows(text) {
+    return /\bwhat can you tell\b/.test(text)
+        || /\bwhat do you know\b/.test(text)
+        || /\bwhat can i ask\b/.test(text)
+        || /\bwhat should i ask\b/.test(text)
+        || /\bwhat are you able\b/.test(text)
+        || /\bwhat topics\b/.test(text)
+}
+
+function anotherReplyScores(words, skipId) {
+    for (const reply of responses.replies) {
+        if (reply.id === skipId) continue
+        if (scoreReply(words, reply).score > 0) return true
+    }
+    return false
+}
+
 // A whole phrase wins before single words. "good morning" is not "good"
 function phraseReply(message) {
     const text = message.toLowerCase()
@@ -222,6 +240,10 @@ function phraseReply(message) {
     })
     if ((addressed && insult) || onlyWeak) {
         return findReply("weak")
+    }
+    // "what can you tell me" is not a subject. A named subject still wins
+    if (asksWhatHeKnows(text) && !anotherReplyScores(words, "topics")) {
+        return findReply("topics")
     }
     const phrases = [
         [/\bgood\s+(morning|evening|afternoon)\b/, "greeting"],
