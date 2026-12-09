@@ -15,7 +15,7 @@ In the very early stages of Caesar's idea, there was an early of idea that Caesa
 
 ## User journey
 
-To help with requirements and with the design a simple user journey of how the user would work through the chat was made. While not in-depth, it did help give us some rough idea's for design and a few requirements.
+To help with requirements and with the design a simple user journey of how the user would work through the chat was made. While not in-depth, it did help give us some rough idea's for design and a few requirements that developers may miss out whilst users would point out.
 
 | ![Architecture Diagram](Images/User_UI_pictures/User%20Journey.png)
 
