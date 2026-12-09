@@ -9,6 +9,12 @@ import CaesarPortrait from './CaesarPortrait.jsx'
 const CHAT_LIMIT = 20
 const CHAT_KEY = "historic-chats"
 const FIGURE = "Julius Caesar"
+const DEBUG = true
+
+function debugChat(label, detail) {
+  if (!DEBUG) return
+  console.log("[debug]", label, detail)
+}
 
 function toSavedChat(messages) {
   return {
@@ -181,6 +187,7 @@ function App() {
 
     try {
       // Hold dots until thinkingTime passes which is called at setTimeout()
+      debugChat("backend", { message: text })
       const [response] = await Promise.all([
         fetch("/api/chat", {
           method: "POST",
@@ -190,9 +197,11 @@ function App() {
         new Promise((resolve) => setTimeout(resolve, thinkingTime)),
       ])
 
+      debugChat("backend", { talking: true, status: response.status })
       if (!response.ok) return
 
       const data = await response.json()
+      debugChat("message received", { reply: data.reply, id: data.id })
       if (!data.reply) return
 
       const replyId = nextId.current++
@@ -210,8 +219,9 @@ function App() {
       setMessages(withReply)
       persistOpenChat(withReply)
       armIdleTimer()
-    } catch {
+    } catch (error) {
       // Dots clear below and don't invent a reply
+      debugChat("backend", { talking: false, error: String(error) })
     } finally {
       thinkingRef.current = false
       setThinking(false)

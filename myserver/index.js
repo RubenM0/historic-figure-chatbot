@@ -4,6 +4,7 @@ const app = express();
 const port = 3000;
 const responses = require("./responses.json");
 
+// For fuzzy search
 const Fuse = require("fuse.js");
 // 0 - 1 range from "exact word" to "almost anything is acceptable"
 const FUZZY_THRESHOLD = 0.34
@@ -204,6 +205,7 @@ function findReply(id) {
 }
 
 // Rather than using keywords, check for certain strings when asking him what he can tell you about
+// Exception to using keywords as you can't use sentences for keywords
 function asksWhatHeKnows(text) {
     return /\bwhat can you tell\b/.test(text)
         || /\bwhat do you know\b/.test(text)
