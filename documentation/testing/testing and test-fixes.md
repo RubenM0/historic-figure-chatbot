@@ -8,6 +8,15 @@ We did stress testing to see how well a user intentionally trying to break the a
 
 We also had one person testing on the frontend trying to break anything and we had the same on the backend.
 
+## How chats are downloaded
+
+Chats that are downloaded by the user are downloaded as JSON file containing that chat's data in which the user can import back when they feel like it.
+
+### Example 
+
+|JSON Example|
+|:---:|
+![JSON Example](testing-screenshots/JSON-example.png)
 
 # Test Fixes - link back to spreadsheet
 
@@ -16,6 +25,31 @@ So after testing we found some test had outcomes in which were not expected. So 
 
 ### Test No. 2 and 3 
 
-Before 
+#### Before 
 
+| Snippet 1 | Snippet 2 |
+|:---:|:---:|
+| ![Test 2 and 3 before image 1](testing-screenshots/Test%202%20%2B%203%20before%201.png) | ![Test 2 and 3 before image 2](testing-screenshots/Test%202%20%2B%203%20before%202.png) |
+
+#### After
+
+| Snippet 1 |
+|:---:|
+![Test 2 and 3 after image 1](testing-screenshots/Test%202%20%2B%203%20after.png)
+
+
+### Test No. 8 - windowed mode
+
+#### Before
+
+| Snippet 1 |
+|:---:|
+![Test 8 before](testing-screenshots/Windowed-test-before.png)
+
+
+#### After 
+
+| Snippet 1 |
+|:---:|
+![Test 8 After](testing-screenshots/Windowed-test-after.png)
 
