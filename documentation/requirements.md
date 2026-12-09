@@ -1,3 +1,168 @@
+# User stories 
+
+| ID | User Story | Priority |
+|---|---|---|
+| US01 | As a user, I want to enter and send messages to the chatbot so that I can ask Julius Caesar questions. | Must |
+| US02 | As a user, I want to send messages using either the send button or Enter key so that communicating is convenient. | Should |
+| US03 | As a user, I want empty messages to be prevented from sending so that unnecessary requests are avoided. | Must |
+| US04 | As a user, I want to see my messages and Caesar's responses displayed separately and chronologically so that I can follow the conversation. | Must |
+| US05 | As a user, I want to see a typing indicator and message timestamps so that I know when Caesar is responding and when messages were sent. | Should |
+| US06 | As a user, I want to scroll through previous messages and automatically see the latest messages so that I can follow the conversation easily. | Should |
+| US07 | As a new user, I want to see suggested questions when opening the chatbot so that I know what I can ask Caesar. | Should |
+| US08 | As a user, I want Julius Caesar to respond to my questions using his historical personality and speaking style so that the conversation feels authentic. | Must |
+| US09 | As a user, I want Caesar to provide historically accurate and relevant information about his lifetime so that I can learn about Roman history. | Must |
+| US10 | As a user, I want Caesar to provide a fallback response when he cannot answer a question so that I am not left without a response. | Must |
+| US11 | As a user, I want Caesar to avoid making up historical information or answering questions outside his knowledge so that I receive reliable information. | Must |
+| US12 | As a user, I want Caesar's portrait to change expression depending on the conversation so that his reactions make the chatbot more immersive. | Should |
+| US13 | As a user, I want my conversations to be saved locally so that I can access previous discussions. | Should |
+| US14 | As a user, I want to select previous conversations or start a new one so that I can manage different discussions. | Should |
+| US15 | As a user, I want to download and import conversations as JSON files so that I can keep and restore previous discussions. | Should |
+| US16 | As a user, I want to delete individual conversations or clear my saved history so that I can manage my stored conversations. | Should |
+| US17 | As a user, I want the chatbot to limit saved conversations to 20 and ignore invalid saved files so that local storage and chat history remain manageable. | Should |
+| US18 | As a user, I want to change the chat text size and enable high-contrast mode so that I can improve readability. | Should |
+| US19 | As a user, I want to choose between day, dusk and night themes so that I can customise the appearance of the chatbot. | Should |
+| US20 | As a user, I want my display preferences to be remembered so that my chosen settings remain consistent when I return. | Should |
+
+# User personas
+
+
+## Persona 1 – Teacher
+
+**Background:**
+A teacher who teaches history and wants to make learning about Ancient Rome more interactive and engaging for students.
+
+**Goals:**
+- Make history lessons more interesting.
+- Help students understand Julius Caesar and his achievements.
+- Encourage students to explore historical topics independently.
+
+**Needs and expectations:**
+- Historically accurate responses.
+- An interactive chatbot with Caesar's personality.
+- Suggested questions to help students get started.
+- A simple and easy-to-use interface.
+
+**Potential frustrations:**
+- Historically inaccurate information.
+- Repetitive or irrelevant responses.
+- Complicated interfaces that are difficult to navigate.
+
+## Persona 2 – University Student
+
+**Background:**
+A university student studying history who uses online resources to research historical figures and events, particularly the Roman Empire.
+
+**Goals:**
+- Improve their understanding of Julius Caesar.
+- Research important historical events.
+- Use interactive resources to support their studies.
+
+**Needs and expectations:**
+- Relevant and historically accurate responses.
+- Ability to ask follow-up questions.
+- Saved conversations to revisit previous research.
+- Ability to download conversations for future reference.
+
+**Potential frustrations:**
+- Inaccurate historical information.
+- Losing previous conversations.
+- Responses that do not answer their questions.
+
+## Persona 3 – History Enthusiast
+
+**Background:**
+Someone with a strong personal interest in Ancient Rome who enjoys reading books, watching documentaries and exploring historical events.
+
+**Goals:**
+- Explore Julius Caesar's life and achievements.
+- Understand historical events from Caesar's perspective.
+- Discover interesting details about Ancient Rome.
+
+**Needs and expectations:**
+- A consistent historical personality.
+- Detailed and relevant responses.
+- The ability to continue conversations.
+- Historically appropriate answers.
+
+**Potential frustrations:**
+- Generic responses that lack historical context.
+- Caesar discussing events outside his lifetime as if he knew about them.
+- Repetitive answers.
+
+## Persona 4 – Secondary School Student
+
+**Background:**
+A school student studying the Roman Empire who prefers interactive learning tools over traditional textbooks.
+
+**Goals:**
+- Learn about Julius Caesar in an enjoyable way.
+- Understand important events during his lifetime.
+- Explore historical topics independently.
+
+**Needs and expectations:**
+- Simple and easy-to-understand responses.
+- Suggested questions to help them explore topics.
+- An engaging chatbot with visual reactions.
+- An easy-to-navigate interface.
+
+**Potential frustrations:**
+- Complicated historical explanations.
+- Difficult navigation.
+- Uninteresting or repetitive interactions.
+
+## Persona 5 – Casual Learner
+
+**Background:**
+Someone with a general interest in history who enjoys learning about different historical figures during their spare time.
+
+**Goals:**
+- Learn more about Julius Caesar.
+- Explore history at their own pace.
+- Enjoy an interactive educational experience.
+
+**Needs and expectations:**
+- Clearly identifiable buttons and controls.
+- Adjustable text size.
+- High-contrast display options.
+- Simple navigation and readable responses.
+
+**Potential frustrations:**
+- Small text that is difficult to read.
+- Confusing website layouts.
+- Difficulty finding previous conversations.
+
+## Persona 6 – General Technology User
+
+**Background:**
+Someone who regularly uses websites and applications and enjoys experimenting with new technology. They have a general interest in history but do not study it academically.
+
+**Goals:**
+- Experience an interactive historical chatbot.
+- Ask questions out of curiosity.
+- Explore different topics about Julius Caesar.
+
+**Needs and expectations:**
+- Quick responses.
+- A visually appealing interface.
+- Different appearance themes.
+- A responsive and easy-to-use website.
+
+**Potential frustrations:**
+- Slow response times.
+- Technical errors when sending messages.
+- An interface that does not work properly on different screen sizes.
+
+## Persona and Requirements Overview
+
+| Persona | Most Relevant Requirements |
+|---|---|
+| Teacher | Historical accuracy, suggested questions, chatbot personality |
+| University Student | Saved conversations, JSON export, historical accuracy |
+| History Enthusiast | Historical responses, conversation continuity, varied responses |
+| Secondary School Student | Suggested questions, visual reactions, simple interface |
+| Casual Learner | Text size, high contrast, accessible navigation |
+| General Technology User | Response speed, themes, responsive design |
+
 # Chatbot Analysis and Requirements
 
 An ID shows the kind of requirement.
