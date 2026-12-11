@@ -247,6 +247,16 @@ function phraseReply(message) {
     if (asksWhatHeKnows(text) && !anotherReplyScores(words, "topics")) {
         return findReply("topics")
     }
+    // "who are you" is identity. A named subject still wins, as with topics.
+    // A lone "who" is not a scoring keyword.
+    const asksIdentity = /\bwho are you\b/.test(text)
+        || /\bwho you are\b/.test(text)
+        || /\bwho(?:'|’)?re you\b/.test(text)
+        || /\bwho (is|was) (julius )?caesar\b/.test(text)
+    // A place such as "in rome" is not a subject. "who was caesar's wife" still is.
+    if (asksIdentity && !substantiveReplyScores(words, "identity")) {
+        return findReply("identity")
+    }
     const phrases = [
         [/\bgood\s+(morning|evening|afternoon)\b/, "greeting"],
         [/\bdie\s+is\s+cast\b/, "die_is_cast"],
@@ -259,6 +269,114 @@ function phraseReply(message) {
         return findReply(id)
     }
     return null
+}
+
+// "die" answers for Caesar. It does not answer for Napoleon, and "rome" does not steal that question.
+const STEAL_WORDS = ["die", "died", "death", "kill", "killed", "murder", "murdered", "stab", "stabbed", "assassination", "assassinated"]
+const QUESTION_WORDS = ["how", "why", "when", "where", "what", "who"]
+const FILLER = ["the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is", "was", "were", "are", "did", "do", "does", "with", "about", "from", "that", "this", "it", "his", "her", "their", "my", "me", "we", "our", "at", "by", "be", "been", "have", "has", "had", "not", "but", "if", "so", "than", "then", "there", "here", "tell", "like", "please", "really", "just", "want", "think", "know"]
+const HOW_CONTINUATIONS = ["going", "things", "actually", "alright", "okay"]
+const INCIDENTAL = ["rome", "forum", "war", "gaul", "egypt", "britain", "germany", "germania", "city", "streets", "world", "countries", "home", "capital"]
+
+function aboutCaesar(words) {
+    return words.includes("you") || words.includes("your") || words.includes("youre")
+        || words.includes("his") || words.includes("he") || words.includes("him")
+        || words.includes("caesar") || words.includes("julius")
+}
+
+function substantiveReplyScores(words, skipId) {
+    for (const reply of responses.replies) {
+        if (reply.id === skipId) continue
+        const hits = hitWords(words, reply).filter((word) => {
+            return !QUESTION_WORDS.includes(word) && !INCIDENTAL.includes(word)
+        })
+        if (hits.length > 0) return true
+    }
+    return false
+}
+
+function unknownName(words) {
+    return words.some((word) => {
+        if (word.length < 3) return false
+        if (STEAL_WORDS.includes(word)) return false
+        if (QUESTION_WORDS.includes(word)) return false
+        if (FILLER.includes(word)) return false
+        if (HOW_CONTINUATIONS.includes(word)) return false
+        if (aboutCaesar([word]) || word === "he" || word === "him") return false
+        if (wordIsExactSomewhere(word)) return false
+        return true
+    })
+}
+
+function hitWords(words, reply) {
+    return words.filter((word) => weightFor(word, reply.keywords) > 0)
+}
+
+function onlyStealOrQuestion(hits) {
+    return hits.length > 0 && hits.every((word) => {
+        return STEAL_WORDS.includes(word) || QUESTION_WORDS.includes(word)
+    })
+}
+
+function incidentalOnly(hits) {
+    const meaningful = hits.filter((word) => {
+        return !STEAL_WORDS.includes(word) && !QUESTION_WORDS.includes(word)
+    })
+    return meaningful.length > 0 && meaningful.every((word) => INCIDENTAL.includes(word))
+}
+
+function deathCard(words) {
+    let chosen = null
+    let chosenScore = 0
+    for (const reply of responses.replies) {
+        const hits = hitWords(words, reply)
+        if (!hits.some((word) => STEAL_WORDS.includes(word))) continue
+        const scored = scoreReply(words, reply)
+        if (scored.score <= chosenScore) continue
+        chosen = reply
+        chosenScore = scored.score
+    }
+    return chosen
+}
+
+function subjectReply(words, skipped) {
+    let chosen = null
+    let chosenScore = 0
+    for (const reply of responses.replies) {
+        if (reply === skipped) continue
+        const hits = hitWords(words, reply).filter((word) => {
+            return !STEAL_WORDS.includes(word)
+                && !QUESTION_WORDS.includes(word)
+                && !INCIDENTAL.includes(word)
+                && word !== "caesar"
+                && word !== "julius"
+        })
+        if (hits.length === 0) continue
+        const scored = scoreReply(words, reply)
+        if (scored.score <= chosenScore) continue
+        chosen = reply
+        chosenScore = scored.score
+    }
+    return chosen
+}
+
+function preferredSubject(words, identity) {
+    let chosen = null
+    let chosenScore = 0
+    for (const reply of responses.replies) {
+        if (reply === identity) continue
+        const hits = hitWords(words, reply).filter((word) => {
+            return !QUESTION_WORDS.includes(word) && !INCIDENTAL.includes(word)
+        })
+        if (hits.length === 0) continue
+        const scored = scoreReply(words, reply)
+        if (scored.score < chosenScore) continue
+        if (scored.score === chosenScore && chosen) continue
+        chosen = reply
+        chosenScore = scored.score
+    }
+    if (!chosen || chosenScore < scoreReply(words, identity).score) return null
+    return chosen
 }
 
 function replyToChat(message) {
@@ -287,6 +405,34 @@ function replyToChat(message) {
         best = reply
         bestHits = scored.hits
         bestHeaviest = scored.heaviest
+    }
+
+    // "who is caesar's daughter" ties the name with the subject. The subject wins.
+    if (best && best.id === "identity") {
+        const subject = preferredSubject(words, best)
+        if (subject) best = subject
+    }
+
+    // A heavier place must not beat the person the question is about.
+    // "how did pompey die in britain" is Pompey. "how did he die in gaul" is still Caesar.
+    const deathQuestion = words.some((word) => STEAL_WORDS.includes(word))
+    if (best && incidentalOnly(hitWords(words, best))) {
+        const named = subjectReply(words, best)
+        if (named) {
+            best = named
+        } else if (deathQuestion && aboutCaesar(words) && !unknownName(words)) {
+            const death = deathCard(words)
+            if (death) best = death
+        } else if (deathQuestion && !aboutCaesar(words) && unknownName(words)) {
+            best = null
+        }
+    } else if (deathQuestion && best && !aboutCaesar(words) && onlyStealOrQuestion(hitWords(words, best))) {
+        if (unknownName(words)) {
+            best = null
+        } else {
+            const named = subjectReply(words, best)
+            if (named) best = named
+        }
     }
 
     if (!best) {

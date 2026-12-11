@@ -112,7 +112,6 @@
       "id": "identity",
       "text": "I'm Julius Caesar, a Roman general and politician. I played a major part in changing the Roman Republic.",
       "keywords": {
-        "who": 1,
         "name": 3,
         "identity": 3,
         "caesar": 2,
@@ -610,7 +609,6 @@
       "keywords": {
         "hobbies": 3,
         "hobby": 3,
-        "free": 2,
         "fun": 3,
         "relax": 2
       }
@@ -619,11 +617,7 @@
       "id": "rome_city",
       "text": "Rome was crowded, noisy, and often chaotic, yet there was nowhere else like it. Everything of consequence in the world eventually passed through its streets.",
       "keywords": {
-        "rome": 3,
-        "city": 3,
-        "home": 2,
-        "streets": 2,
-        "capital": 2
+        "rome": 3
       }
     },
     {
@@ -633,7 +627,6 @@
         "how": 2,
         "doing": 2,
         "feeling": 2,
-        "today": 2,
         "well": 1
       }
     },
@@ -720,8 +713,6 @@
         "travelled": 3,
         "traveled": 3,
         "places": 3,
-        "world": 2,
-        "countries": 2,
         "journey": 2
       }
     },
